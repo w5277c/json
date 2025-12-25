@@ -6,7 +6,7 @@
 package ru.pp.w5277c.json;
 
 public class ParseException extends Exception {
-	public ParseException(String name) {
-		super(name);
+	public ParseException(String _name) {
+		super(_name);
 	}
 }

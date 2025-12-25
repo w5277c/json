@@ -6,6 +6,6 @@
 package ru.pp.w5277c.json;
 
 public interface EscapeInterface {
-	public char escape(char c);
-	public char unescape(char c);
+	public char escape(char _c);
+	public char unescape(char _c);
 }

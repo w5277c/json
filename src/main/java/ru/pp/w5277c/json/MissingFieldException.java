@@ -6,7 +6,7 @@
 package ru.pp.w5277c.json;
 
 public class MissingFieldException extends Exception {
-	public MissingFieldException(String id) {
-		super(id);
+	public MissingFieldException(String _id) {
+		super(_id);
 	}
 }

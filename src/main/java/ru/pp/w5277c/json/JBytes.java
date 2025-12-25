@@ -11,31 +11,31 @@ import java.io.IOException;
 import java.io.OutputStream;
 
 public class JBytes extends JObject {
-	public JBytes(String id, byte[] value) {
-		super(id);
-		this.value = null == value ? "null" : Utils.printHexBinary(value);
+	public JBytes(String _id, byte[] _value) {
+		super(_id);
+		this.value = null == _value ? "null" : Utils.printHexBinary(_value);
 	}
 
 	@Override
-	public String toString(String value) {
-		return (null == id ? value : QUOT_MARK + escape(id) + QUOT_MARK + DELIMETER + QUOT_MARK + escape(value) + QUOT_MARK);
+	public String toString(String _value) {
+		return (null == id ? _value : QUOT_MARK + escape(id) + QUOT_MARK + DELIMETER + QUOT_MARK + escape(_value) + QUOT_MARK);
 	}
 
 	@Override
-	void writePrefix(OutputStream os) throws IOException {
+	void writePrefix(OutputStream _os) throws IOException {
 		if(null != id) {
-			os.write((QUOT_MARK + escape(id) + QUOT_MARK + DELIMETER + QUOT_MARK).getBytes("UTF-8"));
+			_os.write((QUOT_MARK + escape(id) + QUOT_MARK + DELIMETER + QUOT_MARK).getBytes("UTF-8"));
 		}
 	}
 
 	@Override
-	void writePostfix(OutputStream os) throws IOException {
+	void writePostfix(OutputStream _os) throws IOException {
 		if(null != id) {
-			os.write(QUOT_MARK);
+			_os.write(QUOT_MARK);
 		}
 	}
 
-	public void set_value(byte[] value) {
-		this.value = null == value ? "null" : Utils.printHexBinary(value);
+	public void set_value(byte[] _value) {
+		this.value = null == _value ? "null" : Utils.printHexBinary(_value);
 	}
 }

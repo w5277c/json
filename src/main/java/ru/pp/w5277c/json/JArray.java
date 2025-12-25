@@ -15,14 +15,14 @@ public class JArray extends JObject {
 	public JArray() {
 		super();
 	}
-	public JArray(String id) {
-		super(id);
+	public JArray(String _id) {
+		super(_id);
 	}
 
 	@Override
-	protected void parse(Reader reader) throws Exception {
+	protected void parse(Reader _reader) throws Exception {
 		while(true) {
-			char c = skip(reader, SPACE, TAB, '\r', '\n');
+			char c = skip(_reader, SPACE, TAB, '\r', '\n');
 
 			JObject jobj = null;
 			switch(c) {
@@ -31,24 +31,24 @@ public class JArray extends JObject {
 					break;
 				case OPEN_BRACKET:
 					jobj = new JObject();
-					((JObject)jobj).parse(reader);
-					c = (char)reader.read();
+					((JObject)jobj).parse(_reader);
+					c = (char)_reader.read();
 					if(65535 == c) {
 						throw new UnexpectedEndException();
 					}
 					break;
 				case SQ_OPEN_BRACKET:
 					jobj = new JArray((String)null);
-					((JArray)jobj).parse(reader);
-					c = (char)reader.read();
+					((JArray)jobj).parse(_reader);
+					c = (char)_reader.read();
 					if(65535 == c) {
 						throw new UnexpectedEndException();
 					}
 					break;
 				case QUOT_MARK:
 					jobj = new JString((String)null);
-					((JString)jobj).parse(reader);
-					c = (char)reader.read();
+					((JString)jobj).parse(_reader);
+					c = (char)_reader.read();
 					if(65535 == c) {
 						throw new UnexpectedEndException();
 					}
@@ -56,19 +56,19 @@ public class JArray extends JObject {
 				case T:
 				case F:
 					jobj = new JBoolean((String)null);
-					c = ((JBoolean)jobj).parse(reader, c);
+					c = ((JBoolean)jobj).parse(_reader, c);
 					break;
 				default:
 					jobj = new JNumber((String)null);
-					c = ((JNumber)jobj).parse(reader, c);
+					c = ((JNumber)jobj).parse(_reader, c);
 					break;
 			}
 			if(null != jobj) {
-				jitems.add(jobj);
+				jItems.add(jobj);
 			}
 
 			if(c == SPACE || c == TAB || c == '\r' || c == '\n') {
-				c = skip(reader, SPACE, TAB, '\r', '\n');
+				c = skip(_reader, SPACE, TAB, '\r', '\n');
 			}
 
 			if(this instanceof JArray && SQ_CLOSE_BRACKET == c) {
@@ -84,27 +84,27 @@ public class JArray extends JObject {
 	}
 
 	@Override
-	public void write(OutputStream os) throws IOException {
-		super.writePrefix(os);
-		os.write(SQ_OPEN_BRACKET);
-		if(!jitems.isEmpty()) {
-			for(JObject jobj : jitems) {
-				jobj.write(os);
-				if(jitems.getLast() != jobj) {
-					os.write(COMMA);
+	public void write(OutputStream _os) throws IOException {
+		super.writePrefix(_os);
+		_os.write(SQ_OPEN_BRACKET);
+		if(!jItems.isEmpty()) {
+			for(JObject jobj : jItems) {
+				jobj.write(_os);
+				if(jItems.getLast() != jobj) {
+					_os.write(COMMA);
 				}
 			}
 		}
-		os.write(SQ_CLOSE_BRACKET);
-		super.writePostfix(os);
+		_os.write(SQ_CLOSE_BRACKET);
+		super.writePostfix(_os);
 	}
 
 	@Override
 	public String toString() {
 		StringBuilder sb = new StringBuilder();
 		sb.append(SQ_OPEN_BRACKET);
-		if(!jitems.isEmpty()) {
-			for(JObject jobj : jitems) {
+		if(!jItems.isEmpty()) {
+			for(JObject jobj : jItems) {
 				sb.append(jobj.toString());
 				sb.append(COMMA);
 			}

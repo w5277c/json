@@ -18,35 +18,35 @@ public class JString extends JObject {
 	JString(String id) {
 		super(id);
 	}
-	public JString(String id, String value) {
-		super(id);
-		this.value = value;
+	public JString(String _id, String _value) {
+		super(_id);
+		this.value = _value;
 	}
 
 	@Override
-	public String toString(String value) {
-		return (null == id ? QUOT_MARK + value + QUOT_MARK : QUOT_MARK + escape(id) + QUOT_MARK + DELIMETER + QUOT_MARK + escape(value) + QUOT_MARK);
+	public String toString(String _value) {
+		return (null == id ? QUOT_MARK + _value + QUOT_MARK : QUOT_MARK + escape(id) + QUOT_MARK + DELIMETER + QUOT_MARK + escape(_value) + QUOT_MARK);
 	}
 
 	@Override
-	void writePrefix(OutputStream os) throws IOException {
+	void writePrefix(OutputStream _os) throws IOException {
 		if(null == id) {
-			os.write(QUOT_MARK);
+			_os.write(QUOT_MARK);
 		}
 		else {
-			os.write((QUOT_MARK + escape(id) + QUOT_MARK + DELIMETER + QUOT_MARK).getBytes("UTF-8"));
+			_os.write((QUOT_MARK + escape(id) + QUOT_MARK + DELIMETER + QUOT_MARK).getBytes("UTF-8"));
 		}
 	}
 	@Override
-	void writePostfix(OutputStream os) throws IOException {
-		os.write(QUOT_MARK);
+	void writePostfix(OutputStream _os) throws IOException {
+		_os.write(QUOT_MARK);
 	}
 
 	@Override
-	public void parse(Reader reader) throws Exception {
+	public void parse(Reader _reader) throws Exception {
 		StringBuilder sb = new StringBuilder();
 		while(true) {
-			readStr(reader, sb);
+			readStr(_reader, sb);
 			if(sb.length()<0x02) {
 				break;
 			}

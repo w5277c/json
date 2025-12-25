@@ -17,44 +17,44 @@ public class JNumber extends JObject {
 		super(id);
 	}
 
-	public JNumber(String id, Object value) {
-		super(id);
-		this.value = null == value ? "null" : value.toString();
+	public JNumber(String _id, Object _value) {
+		super(_id);
+		this.value = null == _value ? "null" : _value.toString();
 	}
-	public JNumber(String id, Long value) {
-		super(id);
-		this.value = null == value ? "null" : Long.toString(value);
+	public JNumber(String _id, Long _value) {
+		super(_id);
+		this.value = null == _value ? "null" : Long.toString(_value);
 	}
-	public JNumber(String id, Integer value) {
-		super(id);
-		this.value = null == value ? "null" : Integer.toString(value);
+	public JNumber(String _id, Integer _value) {
+		super(_id);
+		this.value = null == _value ? "null" : Integer.toString(_value);
 	}
-	public JNumber(String id, Byte value) {
-		super(id);
-		this.value = null == value ? "null" : Byte.toString(value);
+	public JNumber(String _id, Byte _value) {
+		super(_id);
+		this.value = null == _value ? "null" : Byte.toString(_value);
 	}
-	public JNumber(String id, Double value) {
-		this(id, value, null);
+	public JNumber(String _id, Double _value) {
+		this(_id, _value, null);
 	}
-	public JNumber(String id, Double value, Integer scale) {
-		super(id);
-		if(null == value) {
+	public JNumber(String _id, Double _value, Integer _scale) {
+		super(_id);
+		if(null == _value) {
 			this.value = "null";
 		}
 		else {
-			if(null == scale) {
-				this.value = Double.toString(value);
+			if(null == _scale) {
+				this.value = Double.toString(_value);
 			}
 			else {
-				this.value = new BigDecimal(value).setScale(scale, RoundingMode.HALF_UP).toString();
+				this.value = new BigDecimal(_value).setScale(_scale, RoundingMode.HALF_UP).toString();
 			}
 		}
 	}
 
-	public char parse(Reader reader, char c) throws Exception {
+	public char parse(Reader _reader, char _c) throws Exception {
 		StringBuilder sb = new StringBuilder();
-		sb.append(c);
-		char ch = read(reader, sb, COMMA, SPACE, CLOSE_BRACKET, SQ_CLOSE_BRACKET, '\r', '\n', '\t'); //todo use isNumber
+		sb.append(_c);
+		char ch = read(_reader, sb, COMMA, SPACE, CLOSE_BRACKET, SQ_CLOSE_BRACKET, '\r', '\n', '\t'); //todo use isNumber
 		try {
 			if("null".equals(sb.toString())) {
 				value = "null";
@@ -78,11 +78,11 @@ public class JNumber extends JObject {
 		return "null".equals(value) ? null : Long.parseLong(value);
 	}
 
-	public void setValue(Long value) {
-		this.value = null == value ? null : Long.toString(value);
+	public void setValue(Long _value) {
+		this.value = null == _value ? null : Long.toString(_value);
 	}
 
-	public void setValue(Double value) {
-		this.value = null == value ? null : Double.toString(value);
+	public void setValue(Double _value) {
+		this.value = null == _value ? null : Double.toString(_value);
 	}
 }

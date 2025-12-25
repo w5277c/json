@@ -15,21 +15,21 @@ public class JBoolean extends JObject {
 		super(id);
 	}
 
-	public JBoolean(String id, boolean isTrue) {
-		super(id);
-		value = isTrue ? TRUE : FALSE;
+	public JBoolean(String _id, boolean _isTrue) {
+		super(_id);
+		value = _isTrue ? TRUE : FALSE;
 	}
 
-	public char parse(Reader reader, char c) throws Exception {
+	public char parse(Reader _reader, char _c) throws Exception {
 		StringBuilder sb = new StringBuilder();
-		sb.append(c);
-		char _c = read(reader, sb, COMMA, SPACE, CLOSE_BRACKET, SQ_CLOSE_BRACKET, '\r', '\n', '\t'); //todo use isAlpha
+		sb.append(_c);
+		char c = read(_reader, sb, COMMA, SPACE, CLOSE_BRACKET, SQ_CLOSE_BRACKET, '\r', '\n', '\t'); //todo use isAlpha
 		if(sb.toString().toLowerCase().equals(TRUE) || sb.toString().toLowerCase().equals(FALSE)) {
 			value = sb.toString().toLowerCase();
 		}
 		else {
 			throw new ParseException("Incorrect value:" + sb.toString());
 		}
-		return _c;
+		return c;
 	}
 }

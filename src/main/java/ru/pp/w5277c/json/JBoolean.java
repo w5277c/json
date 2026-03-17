@@ -8,7 +8,11 @@
 --------------------------------------------------------------------------------------------------------------------------------------------------------------*/
 package ru.pp.w5277c.json;
 
+import java.io.IOException;
+import java.io.OutputStream;
 import java.io.Reader;
+import static ru.pp.w5277c.json.JObject.DELIMETER;
+import static ru.pp.w5277c.json.JObject.QUOT_MARK;
 
 public class JBoolean extends JObject {
 	JBoolean(String id) {
@@ -31,5 +35,23 @@ public class JBoolean extends JObject {
 			throw new ParseException("Incorrect value:" + sb.toString());
 		}
 		return c;
+	}
+	
+	@Override
+	void writePrefix(OutputStream os) throws IOException {
+		if(null!=id) {
+			os.write((QUOT_MARK + escape(id) + QUOT_MARK + DELIMETER).getBytes("UTF-8"));
+		}
+	}
+
+	@Override
+	public void write(OutputStream os) throws IOException {
+		writePrefix(os);
+		os.write(escape(value).getBytes("UTF-8"));
+		writePostfix(os);
+	}
+
+	@Override
+	void writePostfix(OutputStream os) throws IOException {
 	}
 }

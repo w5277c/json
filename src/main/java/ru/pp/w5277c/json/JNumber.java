@@ -8,6 +8,8 @@
 --------------------------------------------------------------------------------------------------------------------------------------------------------------*/
 package ru.pp.w5277c.json;
 
+import java.io.IOException;
+import java.io.OutputStream;
 import java.io.Reader;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
@@ -68,6 +70,17 @@ public class JNumber extends JObject {
 			throw new ParseException("Incorrect value:" + sb.toString());
 		}
 		return ch;
+	}
+
+	@Override
+	void writePrefix(OutputStream os) throws IOException {
+		if(null != id) {
+			os.write((QUOT_MARK + escape(id) + QUOT_MARK + DELIMETER).getBytes("UTF-8"));
+		}
+	}
+
+	@Override
+	void writePostfix(OutputStream os) throws IOException {
 	}
 
 	public int getInt() {

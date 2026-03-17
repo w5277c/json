@@ -38,20 +38,20 @@ public class JBoolean extends JObject {
 	}
 	
 	@Override
-	void writePrefix(OutputStream os) throws IOException {
+	void writePrefix(OutputStream _os) throws IOException {
 		if(null!=id) {
-			os.write((QUOT_MARK + escape(id) + QUOT_MARK + DELIMETER).getBytes("UTF-8"));
+			_os.write((QUOT_MARK + escape(id) + QUOT_MARK + DELIMETER).getBytes("UTF-8"));
 		}
 	}
 
 	@Override
-	public void write(OutputStream os) throws IOException {
-		writePrefix(os);
-		os.write(escape(value).getBytes("UTF-8"));
-		writePostfix(os);
+	public void write(OutputStream _os) throws IOException {
+		writePrefix(_os);
+		_os.write(escape(value).getBytes("UTF-8"));
+		writePostfix(_os);
 	}
 
 	@Override
-	void writePostfix(OutputStream os) throws IOException {
+	void writePostfix(OutputStream _os) throws IOException {
 	}
 }

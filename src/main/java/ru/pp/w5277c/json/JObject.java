@@ -342,7 +342,7 @@ public class JObject {
 					else {
 						c = ei.unescape(c);
 					}
-					lastCh = c;
+					lastCh = 0x00;
 					_sb.append(c);
 					continue;
 				}

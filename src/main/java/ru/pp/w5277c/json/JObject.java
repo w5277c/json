@@ -370,7 +370,7 @@ public class JObject {
 	}
 
 	void writePrefix(OutputStream _os) throws IOException {
-		if(null != id) {
+		if(null!=id) {
 			_os.write((QUOT_MARK + escape(id) + QUOT_MARK + DELIMETER).getBytes("UTF-8"));
 		}
 	}
@@ -378,7 +378,7 @@ public class JObject {
 	}
 
 	public void write(OutputStream _os) throws IOException {
-		if(null != value) {
+		if(null!=value || this instanceof JNull) {
 			writePrefix(_os);
 			_os.write(escape(value).getBytes("UTF-8"));
 			writePostfix(_os);
@@ -421,7 +421,7 @@ public class JObject {
 
 	@Override
 	public String toString() {
-		if(null != value) {
+		if(null!=value || this instanceof JNull) {
 			return toString(value);
 		}
 		else {
